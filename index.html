@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лев Николаевич Толстой | Жизнь и творчество</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f1ea;
+            --ink: #2c241b;
+            --gold: #c9a961;
+            --sepia: #8b7355;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        .timeline-line {
+            background: linear-gradient(to bottom, transparent 0%, var(--sepia) 10%, var(--sepia) 90%, transparent 100%);
+        }
+        
+        .book-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .quote-mark {
+            font-size: 6rem;
+            line-height: 1;
+            opacity: 0.2;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .handwritten {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="grain"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 bg-opacity-90 bg-[#f4f1ea] backdrop-blur-sm border-b border-stone-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="serif text-2xl font-semibold tracking-wider text-stone-800">Л.Н. Толстой</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#biography" class="nav-link text-stone-600 hover:text-stone-900 px-3 py-2 text-sm tracking-widest uppercase">Биография</a>
+                        <a href="#works" class="nav-link text-stone-600 hover:text-stone-900 px-3 py-2 text-sm tracking-widest uppercase">Творчество</a>
+                        <a href="#philosophy" class="nav-link text-stone-600 hover:text-stone-900 px-3 py-2 text-sm tracking-widest uppercase">Философия</a>
+                        <a href="#legacy" class="nav-link text-stone-600 hover:text-stone-900 px-3 py-2 text-sm tracking-widest uppercase">Наследие</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-100 via-stone-50 to-[#f4f1ea]"></div>
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, rgba(44,36,27,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-8 floating">
+                <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/fcfb800f1b53803b2520ba060cda12712c15d45e.jpg" 
+                     alt="Портрет Льва Толстого" 
+                     class="w-48 h-48 md:w-64 md:h-64 object-cover rounded-full mx-auto shadow-2xl border-4 border-white sepia">
+            </div>
+            <h1 class="serif text-5xl md:text-7xl lg:text-8xl font-light text-stone-800 mb-6 tracking-tight">
+                Лев Толстой
+            </h1>
+            <p class="text-xl md:text-2xl text-stone-600 font-light tracking-wide mb-4 handwritten">
+                1828 — 1910
+            </p>
+            <p class="text-lg md:text-xl text-stone-500 max-w-2xl mx-auto leading-relaxed">
+                Писатель, мыслитель, философ. Автор «Войны и мира» и «Анны Карениной». 
+                Один из величайших романистов мировой литературы.
+            </p>
+            <div class="mt-12 animate-bounce">
+                <svg class="w-6 h-6 mx-auto text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biography Timeline -->
+    <section id="biography" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="serif text-4xl md:text-5xl text-stone-800 mb-4">Жизненный путь</h2>
+                <div class="w-24 h-px bg-stone-400 mx-auto"></div>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-px h-full timeline-line"></div>
+
+                <!-- 1828 -->
+                <div class="mb-16 md:flex items-center justify-between fade-in">
+                    <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                        <h3 class="serif text-3xl text-stone-800 mb-2">1828</h3>
+                        <h4 class="text-lg font-semibold text-stone-700 mb-2">Рождение</h4>
+                        <p class="text-stone-600 leading-relaxed">
+                            28 августа (9 сентября) родился в усадьбе Ясная Поляна в дворянской семье. 
+                            Родители умерли рано, воспитанием занимались родственники.
+                        </p>
+                    </div>
+                    <div class="hidden md:block w-2/12 flex justify-center">
+                        <div class="w-4 h-4 bg-stone-800 rounded-full border-4 border-[#f4f1ea] shadow-lg"></div>
+                    </div>
+                    <div class="md:w-5/12">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/266f0d1e860ce100bad8f01d54d75d758275e174.jpg" 
+                             alt="Ясная Поляна" 
+                             class="rounded-lg shadow-lg w-full h-64 object-cover sepia opacity-80 hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                </div>
+
+                <!-- 1851 -->
+                <div class="mb-16 md:flex items-center justify-between fade-in">
+                    <div class="md:w-5/12 order-1 md:order-3 mb-4 md:mb-0">
+                        <h3 class="serif text-3xl text-stone-800 mb-2">1851</h3>
+                        <h4 class="text-lg font-semibold text-stone-700 mb-2">Начало службы</h4>
+                        <p class="text-stone-600 leading-relaxed">
+                            Уехал на Кавказ в артиллерию. Там начал писать повесть «Детство». 
+                            Кавказская природа и жизнь горцев глубоко впечатлили молодого писателя.
+                        </p>
+                    </div>
+                    <div class="hidden md:block w-2/12 flex justify-center order-2">
+                        <div class="w-4 h-4 bg-stone-600 rounded-full border-4 border-[#f4f1ea] shadow-lg"></div>
+                    </div>
+                    <div class="md:w-5/12 order-3 md:order-1 text-right">
+                        <div class="bg-stone-200 p-6 rounded-lg inline-block max-w-sm handwritten text-stone-700 text-lg">
+                            «Если хочешь быть счастливым — будь им»
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1862 -->
+                <div class="mb-16 md:flex items-center justify-between fade-in">
+                    <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                        <h3 class="serif text-3xl text-stone-800 mb-2">1862</h3>
+                        <h4 class="text-lg font-semibold text-stone-700 mb-2">Женитьба</h4>
+                        <p class="text-stone-600 leading-relaxed">
+                            Женился на Софье Андреевне Берс. Брак продлился 48 лет, родилось 13 детей. 
+                            Софья Андреевна помогала копировать рукописи огромных романов мужа.
+                        </p>
+                    </div>
+                    <div class="hidden md:block w-2/12 flex justify-center">
+                        <div class="w-4 h-4 bg-stone-600 rounded-full border-4 border-[#f4f1ea] shadow-lg"></div>
+                    </div>
+                    <div class="md:w-5/12">
+                        <img src="https://kimi-web-img.moonshot.cn/img/mf.b37mrtl.ru/1be12b1980e1aa159949771f276768d773dd8966.jpg" 
+                             alt="Семья Толстых" 
+                             class="rounded-lg shadow-lg w-full h-64 object-cover sepia opacity-80 hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                </div>
+
+                <!-- 1869 -->
+                <div class="mb-16 md:flex items-center justify-between fade-in">
+                    <div class="md:w-5/12 order-1 md:order-3 mb-4 md:mb-0">
+                        <h3 class="serif text-3xl text-stone-800 mb-2">1869</h3>
+                        <h4 class="text-lg font-semibold text-stone-700 mb-2">«Война и мир»</h4>
+                        <p class="text-stone-600 leading-relaxed">
+                            Завершена публикация эпопеи о войне 1812 года. 
+                            Роман считается одним из высших достижений реалистической прозы.
+                        </p>
+                    </div>
+                    <div class="hidden md:block w-2/12 flex justify-center order-2">
+                        <div class="w-4 h-4 bg-stone-800 rounded-full border-4 border-[#f4f1ea] shadow-lg"></div>
+                    </div>
+                    <div class="md:w-5/12 order-3 md:order-1">
+                        <div class="bg-stone-800 text-[#f4f1ea] p-6 rounded-lg shadow-xl">
+                            <p class="serif text-xl italic">«Все счастливые семьи похожи друг на друга, каждая несчастливая семья несчастлива по-своему»</p>
+                            <p class="mt-2 text-sm text-stone-400">— Анна Каренина</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1880s -->
+                <div class="mb-16 md:flex items-center justify-between fade-in">
+                    <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                        <h3 class="serif text-3xl text-stone-800 mb-2">1880-е</h3>
+                        <h4 class="text-lg font-semibold text-stone-700 mb-2">Духовный кризис</h4>
+                        <p class="text-stone-600 leading-relaxed">
+                            Глубокий духовный кризис привёл к переосмыслению жизни. 
+                            Отказ от церкви, поиск новой морали, стремление к простой жизни.
+                        </p>
+                    </div>
+                    <div class="hidden md:block w-2/12 flex justify-center">
+                        <div class="w-4 h-4 bg-stone-600 rounded-full border-4 border-[#f4f1ea] shadow-lg"></div>
+                    </div>
+                    <div class="md:w-5/12">
+                        <img src="https://kimi-web-img.moonshot.cn/img/blogger.googleusercontent.com/bf6a2dfc3bd8ea4cc301636e50f93a67c47f0012.jpg" 
+                             alt="Толстой за работой" 
+                             class="rounded-lg shadow-lg w-full h-64 object-cover sepia opacity-80 hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                </div>
+
+                <!-- 1910 -->
+                <div class="md:flex items-center justify-between fade-in">
+                    <div class="md:w-5/12 order-1 md:order-3 mb-4 md:mb-0">
+                        <h3 class="serif text-3xl text-stone-800 mb-2">1910</h3>
+                        <h4 class="text-lg font-semibold text-stone-700 mb-2">Уход из жизни</h4>
+                        <p class="text-stone-600 leading-relaxed">
+                            28 октября (10 ноября) ушёл из дома в 82 года. 
+                            Умер на станции Астапово от воспаления лёгких. Похоронен в Ясной Поляне.
+                        </p>
+                    </div>
+                    <div class="hidden md:block w-2/12 flex justify-center order-2">
+                        <div class="w-4 h-4 bg-stone-800 rounded-full border-4 border-[#f4f1ea] shadow-lg ring-4 ring-stone-200"></div>
+                    </div>
+                    <div class="md:w-5/12 order-3 md:order-1 text-center">
+                        <div class="inline-block p-6 border border-stone-300 rounded-lg">
+                            <p class="serif text-2xl text-stone-800">«Истина одна — единство людей»</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Major Works -->
+    <section id="works" class="py-24 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="serif text-4xl md:text-5xl text-stone-800 mb-4">Главные произведения</h2>
+                <div class="w-24 h-px bg-stone-400 mx-auto mb-6"></div>
+                <p class="text-stone-600 max-w-2xl mx-auto">От ранних автобиографических повестей до поздних философских трактатов</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- War and Peace -->
+                <div class="book-card bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer group fade-in" onclick="toggleDetails(this)">
+                    <div class="h-2 bg-gradient-to-r from-stone-600 to-stone-400"></div>
+                    <div class="p-8">
+                        <span class="text-xs font-semibold tracking-widest text-stone-400 uppercase">1865-1869</span>
+                        <h3 class="serif text-2xl text-stone-800 mt-2 mb-4 group-hover:text-stone-600 transition-colors">Война и мир</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            Эпическая хроника жизни русского дворянства во время войн с Наполеоном. 
+                            Четыре тома, более 500 персонажей.
+                        </p>
+                        <div class="hidden-details hidden mt-4 pt-4 border-t border-stone-100">
+                            <p class="text-stone-500 text-sm">
+                                Центральные темы: историческая необходимость и личная свобода, 
+                                патриотизм, семейное счастье. Главные герои: Пьер Безухов, 
+                                Андрей Болконский, Наташа Ростова.
+                            </p>
+                        </div>
+                        <button class="text-stone-400 text-xs uppercase tracking-widest mt-4 hover:text-stone-600 transition-colors">
+                            Подробнее ↓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Anna Karenina -->
+                <div class="book-card bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer group fade-in" onclick="toggleDetails(this)">
+                    <div class="h-2 bg-gradient-to-r from-stone-600 to-stone-400"></div>
+                    <div class="p-8">
+                        <span class="text-xs font-semibold tracking-widest text-stone-400 uppercase">1873-1877</span>
+                        <h3 class="serif text-2xl text-stone-800 mt-2 mb-4 group-hover:text-stone-600 transition-colors">Анна Каренина</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            Трагическая история любви замужней женщины и офицера Вронского. 
+                            Двойной сюжет: Анна-Каренин и Левин-Кити.
+                        </p>
+                        <div class="hidden-details hidden mt-4 pt-4 border-t border-stone-100">
+                            <p class="text-stone-500 text-sm">
+                                Роман о нравственном выборе, социальных условностях и 
+                                несовместимости любви с ложью. Одно из самых психологически 
+                                глубоких произведений мировой литературы.
+                            </p>
+                        </div>
+                        <button class="text-stone-400 text-xs uppercase tracking-widest mt-4 hover:text-stone-600 transition-colors">
+                            Подробнее ↓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resurrection -->
+                <div class="book-card bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer group fade-in" onclick="toggleDetails(this)">
+                    <div class="h-2 bg-gradient-to-r from-stone-600 to-stone-400"></div>
+                    <div class="p-8">
+                        <span class="text-xs font-semibold tracking-widest text-stone-400 uppercase">1899</span>
+                        <h3 class="serif text-2xl text-stone-800 mt-2 mb-4 group-hover:text-stone-600 transition-colors">Воскресение</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            История князя Нехлюдова и его раскаяния перед крестьянкой Катюшей Масловой, 
+                            которую он когда-то соблазнил.
+                        </p>
+                        <div class="hidden-details hidden mt-4 pt-4 border-t border-stone-100">
+                            <p class="text-stone-500 text-sm">
+                                Резкая критика церкви, государства и частной собственности. 
+                                Призыв к ненасилию и духовному возрождению. Последний крупный роман писателя.
+                            </p>
+                        </div>
+                        <button class="text-stone-400 text-xs uppercase tracking-widest mt-4 hover:text-stone-600 transition-colors">
+                            Подробнее ↓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Childhood -->
+                <div class="book-card bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer group fade-in" onclick="toggleDetails(this)">
+                    <div class="h-2 bg-gradient-to-r from-stone-400 to-stone-300"></div>
+                    <div class="p-8">
+                        <span class="text-xs font-semibold tracking-widest text-stone-400 uppercase">1852</span>
+                        <h3 class="serif text-2xl text-stone-800 mt-2 mb-4 group-hover:text-stone-600 transition-colors">Детство</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            Первая опубликованная повесть. Автобиографические впечатления о детстве 
+                            в Ясной Поляне, первой любви и потере матери.
+                        </p>
+                        <div class="hidden-details hidden mt-4 pt-4 border-t border-stone-100">
+                            <p class="text-stone-500 text-sm">
+                                Новаторская манера психологического анализа детского восприятия мира. 
+                                Повесть принесла Толстому мгновенную славу в литературных кругах.
+                            </p>
+                        </div>
+                        <button class="text-stone-400 text-xs uppercase tracking-widest mt-4 hover:text-stone-600 transition-colors">
+                            Подробнее ↓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sevastopol Sketches -->
+                <div class="book-card bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer group fade-in" onclick="toggleDetails(this)">
+                    <div class="h-2 bg-gradient-to-r from-stone-400 to-stone-300"></div>
+                    <div class="p-8">
+                        <span class="text-xs font-semibold tracking-widest text-stone-400 uppercase">1855</span>
+                        <h3 class="serif text-2xl text-stone-800 mt-2 mb-4 group-hover:text-stone-600 transition-colors">Севастопольские рассказы</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            Очерки об обороне Севастополя во время Крымской войны. 
+                            Реалистичное изображение войны без романтики.
+                        </p>
+                        <div class="hidden-details hidden mt-4 pt-4 border-t border-stone-100">
+                            <p class="text-stone-500 text-sm">
+                                Прорыв в изображении войны как она есть: со страхом, кровью и героизмом 
+                                простых солдат. Оказал огромное влияние на последующую военную прозу.
+                            </p>
+                        </div>
+                        <button class="text-stone-400 text-xs uppercase tracking-widest mt-4 hover:text-stone-600 transition-colors">
+                            Подробнее ↓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Death of Ivan Ilyich -->
+                <div class="book-card bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer group fade-in" onclick="toggleDetails(this)">
+                    <div class="h-2 bg-gradient-to-r from-stone-600 to-stone-400"></div>
+                    <div class="p-8">
+                        <span class="text-xs font-semibold tracking-widest text-stone-400 uppercase">1886</span>
+                        <h3 class="serif text-2xl text-stone-800 mt-2 mb-4 group-hover:text-stone-600 transition-colors">Смерть Ивана Ильича</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                            Повесть о смерти чиновника, заставляющая задуматься о смысле жизни 
+                            и истинных ценностях.
+                        </p>
+                        <div class="hidden-details hidden mt-4 pt-4 border-t border-stone-100">
+                            <p class="text-stone-500 text-sm">
+                                Мастерское описание агонии и осознания бессмысленности прожитой жизни. 
+                                Одно из самых сильных произведений о смерти в мировой литературе.
+                            </p>
+                        </div>
+                        <button class="text-stone-400 text-xs uppercase tracking-widest mt-4 hover:text-stone-600 transition-colors">
+                            Подробнее ↓
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-stone-800"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="serif text-4xl md:text-5xl text-[#f4f1ea] mb-4">Философия и учение</h2>
+                <div class="w-24 h-px bg-stone-500 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="quote-mark text-stone-600">"</div>
+                    <h3 class="serif text-2xl text-[#f4f1ea] mb-4 -mt-8">Ненасилие</h3>
+                    <p class="text-stone-300 leading-relaxed mb-6">
+                        Толстой развивал идеи о непротивлении злу насилием, оказавшие огромное влияние 
+                        на Ганди и Мартина Лютера Кинга. Он считал, что истинное христианство 
+                        требует отказа от насилия в любой форме — от войны до государственного принуждения.
+                    </p>
+                </div>
+
+                <div class="fade-in">
+                    <div class="quote-mark text-stone-600">"</div>
+                    <h3 class="serif text-2xl text-[#f4f1ea] mb-4 -mt-8">Анархизм</h3>
+                    <p class="text-stone-300 leading-relaxed mb-6">
+                        Отрицание государства, частной собственности и церковной иерархии. 
+                        Толстой призывал к добровольному отказу от богатства и власти, 
+                        к возвращению к простой труовой жизни.
+                    </p>
+                </div>
+
+                <div class="fade-in">
+                    <div class="quote-mark text-stone-600">"</div>
+                    <h3 class="serif text-2xl text-[#f4f1ea] mb-4 -mt-8">Вегетарианство</h3>
+                    <p class="text-stone-300 leading-relaxed mb-6">
+                        Этическое основание вегетарианства — ненасилие к животным. 
+                        Толстой практиковал и пропагандировал отказ от мяса как необходимый 
+                                шаг духовного совершенствования.
+                    </p>
+                </div>
+
+                <div class="fade-in">
+                    <div class="quote-mark text-stone-600">"</div>
+                    <h3 class="serif text-2xl text-[#f4f1ea] mb-4 -mt-8">Свобода</h3>
+                    <p class="text-stone-300 leading-relaxed mb-6">
+                        Истинная свобода возможна только в исполнении воли Бога, 
+                        которая открывается через совесть. Внешняя свобода (от законов, государства) 
+                        должна сочетаться с внутренней — от страстей и эгоизма.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center fade-in">
+                <blockquote class="serif text-2xl md:text-3xl text-[#f4f1ea] italic leading-relaxed max-w-3xl mx-auto">
+                    «Все, что я знаю, я знаю только потому, что я люблю»
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy -->
+    <section id="legacy" class="py-24 bg-[#f4f1ea]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="serif text-4xl md:text-5xl text-stone-800 mb-4">Наследие</h2>
+                <div class="w-24 h-px bg-stone-400 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center p-6 fade-in">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-stone-200 flex items-center justify-center">
+                        <span class="serif text-2xl text-stone-700">ЯП</span>
+                    </div>
+                    <h3 class="serif text-xl text-stone-800 mb-2">Ясная Поляна</h3>
+                    <p class="text-stone-600 text-sm">
+                        Музей-усадьба, сохранившая атмосферу жизни писателя. 
+                        Посещается сотнями тысяч паломников ежегодно.
+                    </p>
+                </div>
+
+                <div class="text-center p-6 fade-in">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-stone-200 flex items-center justify-center">
+                        <span class="serif text-2xl text-stone-700">Нобель</span>
+                    </div>
+                    <h3 class="serif text-xl text-stone-800 mb-2">Нобелевская премия</h3>
+                    <p class="text-stone-600 text-sm">
+                        Номинировался неоднократно, но никогда не получал. 
+                        По легенде, это стало причиной отсутствия премии по литературе в 1910 году.
+                    </p>
+                </div>
+
+                <div class="text-center p-6 fade-in">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-stone-200 flex items-center justify-center">
+                        <span class="serif text-2xl text-stone-700">Ганди</span>
+                    </div>
+                    <h3 class="serif text-xl text-stone-800 mb-2">Влияние</h3>
+                    <p class="text-stone-600 text-sm">
+                        Переписка с Ганди, влияние на движение независимости Индии, 
+                        на пацифистское движение XX века.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-stone-200 rounded-lg p-8 md:p-12 fade-in">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-2/3 mb-6 md:mb-0">
+                        <h3 class="serif text-2xl text-stone-800 mb-4">Почему Толстой актуален сегодня?</h3>
+                        <p class="text-stone-700 leading-relaxed">
+                            В эпоху цифровых технологий и глобальных конфликтов учение Толстого о 
+                            ненасилии, экологической ответственности и духовной целостности человека 
+                            звучит особенно остро. Его произведения продолжают переиздаваться 
+                            миллионными тиражами на всех языках мира.
+                        </p>
+                    </div>
+                    <div class="md:w-1/3 md:text-right">
+                        <div class="inline-block text-center">
+                            <span class="block serif text-5xl text-stone-800">160+</span>
+                            <span class="text-stone-600 text-sm uppercase tracking-widest">языков перевода</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="serif text-2xl text-[#f4f1ea]">Л.Н. Толстой</span>
+                    <p class="text-sm mt-2">1828 — 1910</p>
+                </div>
+                <div class="text-sm">
+                    <p>Создано с уважением к великому наследию</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Toggle book details
+        function toggleDetails(card) {
+            const details = card.querySelector('.hidden-details');
+            const button = card.querySelector('button');
+            
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                button.textContent = 'Свернуть ↑';
+                card.classList.add('ring-2', 'ring-stone-300');
+            } else {
+                details.classList.add('hidden');
+                button.textContent = 'Подробнее ↓';
+                card.classList.remove('ring-2', 'ring-stone-300');
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
